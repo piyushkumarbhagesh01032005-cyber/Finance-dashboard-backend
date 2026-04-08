@@ -26,7 +26,7 @@ Thumbs.db
 *.log
 
 # Environment files
-.env
+config.env
 
 # Build folders
 bin/
