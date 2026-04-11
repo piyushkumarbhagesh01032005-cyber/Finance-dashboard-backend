@@ -70,7 +70,7 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	// 🔥 TOKEN GENERATE
+	2
 	token, err := utils.GenerateToken(user.ID, user.Email, user.Role)
 	if err != nil {
 		c.JSON(500, gin.H{"error": "Could not generate token"})
