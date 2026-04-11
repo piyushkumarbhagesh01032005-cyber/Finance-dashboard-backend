@@ -3,6 +3,9 @@
 // @description API for managing financial records and user authentication.
 // @host localhost:8080
 // @BasePath /api
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 
 package main
 
@@ -27,7 +30,9 @@ func main() {
 	})
 
 	// Swagger endpoint
-	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler,
+		ginSwagger.DefaultModelsExpandDepth(-1),
+	))
 
 	routes.SetupRoutes(router)
 

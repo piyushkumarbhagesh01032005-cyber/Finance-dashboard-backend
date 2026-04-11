@@ -1,5 +1,60 @@
 basePath: /api
 definitions:
+  dto.LoginRequest:
+    properties:
+      email:
+        example: john.doe@example.com
+        type: string
+      password:
+        example: securepassword
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.LoginResponse:
+    properties:
+      message:
+        example: Login successful
+        type: string
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+        type: string
+    type: object
+  dto.RegisterRequest:
+    properties:
+      email:
+        example: john.doe@example.com
+        type: string
+      name:
+        example: John Doe
+        type: string
+      password:
+        example: securepassword
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  dto.UserResponse:
+    properties:
+      email:
+        example: john@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: John Doe
+        type: string
+      role:
+        example: user
+        type: string
+      status:
+        example: active
+        type: string
+    type: object
   gorm.DeletedAt:
     properties:
       time:
@@ -31,27 +86,6 @@ definitions:
       user_id:
         type: integer
     type: object
-  models.User:
-    properties:
-      createdAt:
-        type: string
-      deletedAt:
-        $ref: '#/definitions/gorm.DeletedAt'
-      email:
-        type: string
-      id:
-        type: integer
-      name:
-        type: string
-      password:
-        type: string
-      role:
-        type: string
-      status:
-        type: string
-      updatedAt:
-        type: string
-    type: object
 host: localhost:8080
 info:
   contact: {}
@@ -70,25 +104,19 @@ paths:
         name: user
         required: true
         schema:
-          additionalProperties:
-            type: string
-          type: object
+          $ref: '#/definitions/dto.LoginRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            additionalProperties:
-              type: string
-            type: object
+            $ref: '#/definitions/dto.LoginResponse'
       summary: Login user
       tags:
       - Auth
   /records:
     get:
-      produces:
-      - application/json
       responses:
         "200":
           description: OK
@@ -96,7 +124,9 @@ paths:
             items:
               $ref: '#/definitions/models.Record'
             type: array
-      summary: Get all records
+      security:
+      - BearerAuth: []
+      summary: Get records
       tags:
       - Records
     post:
@@ -116,6 +146,8 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/models.Record'
+      security:
+      - BearerAuth: []
       summary: Create record
       tags:
       - Records
@@ -134,6 +166,8 @@ paths:
             additionalProperties:
               type: string
             type: object
+      security:
+      - BearerAuth: []
       summary: Delete record
       tags:
       - Records
@@ -148,15 +182,20 @@ paths:
         name: user
         required: true
         schema:
-          $ref: '#/definitions/models.User'
+          $ref: '#/definitions/dto.RegisterRequest'
       produces:
       - application/json
       responses:
         "201":
           description: Created
           schema:
-            $ref: '#/definitions/models.User'
+            $ref: '#/definitions/dto.UserResponse'
       summary: Register user
       tags:
       - Auth
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

@@ -11,6 +11,7 @@ import (
 
 // @Summary Create record
 // @Tags Records
+// @Security BearerAuth
 // @Accept json
 // @Produce json
 // @Param record body models.Record true "Record data"
@@ -29,9 +30,9 @@ func CreateRecord(c *gin.Context) {
 	c.JSON(http.StatusOK, record)
 }
 
-// @Summary Get all records
+// @Summary Get records
 // @Tags Records
-// @Produce json
+// @Security BearerAuth
 // @Success 200 {array} models.Record
 // @Router /records [get]
 func GetRecords(c *gin.Context) {
@@ -41,6 +42,7 @@ func GetRecords(c *gin.Context) {
 
 // @Summary Delete record
 // @Tags Records
+// @Security BearerAuth
 // @Param id path string true "Record ID"
 // @Success 200 {object} map[string]string
 // @Router /records/{id} [delete]
